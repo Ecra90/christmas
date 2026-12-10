@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import { Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Snowfall from "./components/Snowfall";
+import Home from "./pages/Home";
+import FlowerGarden from "./pages/FlowerGarden";
+import BouquetStudio from "./pages/BouquetStudio";
+import MusicPlayer from "./components/MusicPlayer";
+import ChristmasWishes from "./pages/ChristmasWishes";
+import ChristmasTreePage from "./pages/ChristmasTreePage";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    return (
+        <>
+            <Snowfall />
+            <Navbar />
+
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/garden" element={<FlowerGarden />} />
+                <Route path="/bouquet" element={<BouquetStudio />} />
+                <Route path="/wishes" element={<ChristmasWishes />} />
+                <Route path="/tree" element={<ChristmasTreePage />} />
+            </Routes>
+            <MusicPlayer />
+        </>
+    );
 }
 
 export default App;
